@@ -13,6 +13,6 @@ This page shows how to build the `RemoteTech-Complete` package.
 
 On the `RemoteTech-Complete` repository.
 
-1. Update all subtrees with `git subtree pull ...`
+1. Update all subtrees with the [update_subtrees.sh](https://github.com/RemoteTechnologiesGroup/RemoteTech-Complete/blob/develop/scripts/update_subtrees.sh) script (or manually using `git subtree pull ...`)
 2. Start and publish the `git flow` release
 3. Use the Continuous Integration bot to build the master branch
