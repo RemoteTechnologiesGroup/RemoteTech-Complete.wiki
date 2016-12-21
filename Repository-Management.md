@@ -8,7 +8,7 @@ First we need to add a remote for the subtree. The command is:
 
 Example with `RemoteTech-Common`:
 
-    Neitsa@Falcon /RemoteTech-Complete (develop)``
+    Neitsa@Falcon /RemoteTech-Complete (develop)
     $ git remote add RemoteTech-Common https://github.com/RemoteTechnologiesGroup/RemoteTech-Common.git
 
 Next add the subtree to `RemoteTech-Complete`. The command is:
@@ -42,3 +42,5 @@ Example:
 
     Neitsa@Falcon /RemoteTech-Complete (develop)
     $ git subtree pull --prefix=src/RemoteTech-Common RemoteTech-Common develop --squash
+
+Updating the subtrees of the `RemoteTech-Complete`repository can be done with the `scripts/update_subtrees.sh` script in this repo. (see [here](https://github.com/RemoteTechnologiesGroup/RemoteTech-Complete/blob/develop/scripts/update_subtrees.sh)
