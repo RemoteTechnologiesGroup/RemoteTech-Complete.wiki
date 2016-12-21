@@ -43,4 +43,4 @@ Example:
     Neitsa@Falcon /RemoteTech-Complete (develop)
     $ git subtree pull --prefix=src/RemoteTech-Common RemoteTech-Common develop --squash
 
-Updating the subtrees of the `RemoteTech-Complete`repository can be done with the `scripts/update_subtrees.sh` script in this repo. (see [here](https://github.com/RemoteTechnologiesGroup/RemoteTech-Complete/blob/develop/scripts/update_subtrees.sh)
+Updating the subtrees of the `RemoteTech-Complete`repository can be done with the `scripts/update_subtrees.sh` script in this repo (see [here](https://github.com/RemoteTechnologiesGroup/RemoteTech-Complete/blob/develop/scripts/update_subtrees.sh)).
