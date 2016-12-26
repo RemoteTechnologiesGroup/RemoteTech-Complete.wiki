@@ -31,6 +31,18 @@ Example:
     * branch            develop    -> FETCH_HEAD
     Added dir 'src/RemoteTech-Common'
 
+**Note**: If you have a problem while trying to add a new subtree:
+
+    Neitsa@Falcon RemoteTech/RemoteTech-Complete (develop)
+    $ git subtree add --prefix=src/RemoteTech-CommandHandler RemoteTech-CommandHandler develop --squash
+    Working tree has modifications.  Cannot add.
+
+1. Check the output of `git status` in case you have untracked files or files waiting to be committed.
+2. If the output of `git status` indicates a clean working directory state, try `git diff-index HEAD`.
+3. Takes proper action if the above command (`git diff-index HEAD`) indicates a non clean working directory.
+4. If both `git status` and `git diff-index HEAD` doesn't output something that needs immediate action, consider re-checking out the branch you are on:
+    * `git checkout <branch>`
+
 # Updating a subtree
 
 If you need to update the subtree in `RemoteTech-Complete`, use the `subtree pull` command:
