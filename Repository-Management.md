@@ -56,3 +56,47 @@ Example:
     $ git subtree pull --prefix=src/RemoteTech-Common RemoteTech-Common develop --squash
 
 Updating the subtrees of the `RemoteTech-Complete`repository can be done with the `scripts/update_subtrees.sh` script in this repo (see [here](https://github.com/RemoteTechnologiesGroup/RemoteTech-Complete/blob/develop/scripts/update_subtrees.sh)).
+
+## Checking the update was correct
+
+**You must** check and ensure that the merging strategy made by `git subtree pull ...` is correct. Sometimes it can go awry for no apparent reason.
+
+Example: while trying to update `RemoteTech-Delay` into `RemoteTech-Complete` the merge did remove a lot of files that were absolutely not related to the subtree:
+
+    Removing src/RemoteTech-Transmitter/src/RemoteTech-Transmitter/RemoteTech-Transmitter.csproj
+    Removing src/RemoteTech-Transmitter/src/RemoteTech-Transmitter/Properties/AssemblyInfo.cs
+    Removing src/RemoteTech-Transmitter/src/RemoteTech-Transmitter/ModuleRTDeployableAntenna.cs
+    Removing src/RemoteTech-Transmitter/src/RemoteTech-Transmitter/ModuleRTDataTransmitter.cs
+    Removing src/RemoteTech-Transmitter/README.md
+    Removing src/RemoteTech-Transmitter/LICENSE
+    Removing src/RemoteTech-Transmitter/.gitignore
+    Removing src/RemoteTech-Transmitter/.gitattributes
+    Removing src/RemoteTech-Delay/src/RemoteTech-Delay/RemoteTechDelayCore.cs
+    ... [the merge removed 260 files]
+
+If this goes wrong,first get your tree:
+
+    Neitsa@Falcon RemoteTech/RemoteTech-Complete (develop)
+    $ git log --oneline --graph --decorate
+    *   f2a4b44 (HEAD -> develop) Merge commit 'aac33a23628e3f7ade006bcc89f5beddd292fa86' into develop
+    |\
+    | * aac33a2 Squashed 'src/RemoteTech-Delay/' changes from a2494cb..2057229
+    * |   abe70c7 (origin/develop) Merge commit 'c911056003aada98a83b5d8659abe258d78528b0' into develop
+    |\ \
+    | * | c911056 Squashed 'src/RemoteTech-Transmitter/' changes from 98cdd5e..1bf57af
+    * | |   9ff2128 Merge commit '38d1b3f33d5d9b7aa9b3a5e80db7b482591d82ca' into develop
+    |\ \ \
+    | * | | 38d1b3f Squashed 'src/RemoteTech-Common/' changes from 40966cf..9525a6e
+    * | | | a2f730c Update script for subtree updating: Add RT-CommandHandler.
+    * | | |   5caa838 Merge commit 'aa10d57c50d9c6b463242f53e9f65fbdda283bbd' as 'src/RemoteTech-CommandHandler'
+
+Here, commit abe70c7 is the last known good commit that was made before everything was foobar.
+
+Knowing the last good commit, reset to the previous working merge / commit:
+
+    Neitsa@Falcon RemoteTech/RemoteTech-Complete (develop)
+    $ git reset --hard abe70c7fbf214a5bb20e4cbb44e129269887cc80 --
+
+Now you'll need to to the merge by hand instead of using the `git subtree pull` command:
+
+
